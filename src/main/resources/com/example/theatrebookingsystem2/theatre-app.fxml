@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="416.0" prefWidth="637.0" stylesheets="" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.theatrebookingsystem2.controller.TheatreController">
+
+  <children>
+    <TabPane prefHeight="361.0" prefWidth="600.0" tabClosingPolicy="UNAVAILABLE">
+      <tabs>
+        <Tab text="Show">
+          <content>
+            <AnchorPane prefHeight="369.0" prefWidth="630.0">
+              <children>
+                <Button fx:id="addShow" layoutX="271.0" layoutY="10.0" mnemonicParsing="false" onAction="#addShow" text="Add Show" />
+                <Button fx:id="deleteShow" layoutX="496.0" layoutY="10.0" mnemonicParsing="false" onAction="#deleteShow" text="Delete Show" />
+                <ListView fx:id="showListView" layoutX="271.0" layoutY="38.0" prefHeight="264.0" prefWidth="308.0" />
+                <TextField fx:id="showName" layoutX="14.0" layoutY="22.0" prefHeight="26.0" prefWidth="151.0" promptText="Show Name" />
+                <TextField fx:id="runTime" layoutX="14.0" layoutY="58.0" prefHeight="26.0" prefWidth="151.0" promptText="Start Time" />
+                <DatePicker fx:id="startDate" layoutX="14.0" layoutY="100.0" prefHeight="26.0" prefWidth="151.0" promptText="Start Date" />
+                <DatePicker fx:id="endDate" layoutX="14.0" layoutY="133.0" prefHeight="26.0" prefWidth="151.0" promptText="End Date" />
+                <TextField fx:id="stallPrice" layoutX="14.0" layoutY="191.0" prefHeight="26.0" prefWidth="151.0" promptText="Price of Stall" />
+                <TextField fx:id="balconyPrice" layoutX="14.0" layoutY="226.0" prefHeight="26.0" prefWidth="151.0" promptText="Price of Balcony" />
+                <TextField fx:id="circlePrice" layoutX="14.0" layoutY="263.0" prefHeight="26.0" prefWidth="151.0" promptText="Price of Circle" />
+                <Button fx:id="resetShow" layoutX="271.0" layoutY="306.0" mnemonicParsing="false" onAction="#resetShow" prefHeight="25.0" prefWidth="104.0" text="Reset Show" />
+              </children>
+            </AnchorPane>
+          </content>
+        </Tab>
+        <Tab text="Customer">
+          <content>
+            <AnchorPane prefHeight="200.0" prefWidth="200.0">
+              <children>
+                <ListView fx:id="customerListView" editable="true" layoutX="14.0" layoutY="32.0" prefHeight="269.0" prefWidth="317.0" />
+                <Button fx:id="addCustomer" layoutX="340.0" layoutY="45.0" mnemonicParsing="false" onAction="#addCustomer" prefHeight="25.0" prefWidth="106.0" text="Add Customer" />
+                <Button fx:id="deleteCustomer" layoutX="481.0" layoutY="45.0" mnemonicParsing="false" onAction="#deleteCustomer" text="Delete Customer" />
+                <TextField fx:id="customerName" layoutX="393.0" layoutY="141.0" promptText="Customer Name" />
+                <TextField fx:id="emailAddress" layoutX="393.0" layoutY="198.0" promptText="Email Address" />
+                <TextField fx:id="phoneNumber" layoutX="393.0" layoutY="249.0" promptText="Phone Number" />
+                <TextField fx:id="customerId" layoutX="393.0" layoutY="88.0" promptText="Customer ID" />
+                <Button fx:id="resetCustomer" layoutX="123.0" layoutY="301.0" mnemonicParsing="false" onAction="#resetCustomer" text="Reset Customer" />
+                <Label fx:id="customerCount" layoutX="114.0" layoutY="14.0" prefHeight="17.0" prefWidth="117.0" text="There is ? customers!" />
+              </children>
+            </AnchorPane>
+          </content>
+        </Tab>
+        <Tab text="Booking">
+          <content>
+            <AnchorPane prefHeight="200.0" prefWidth="200.0">
+              <children>
+                <ListView fx:id="bookingListView" layoutX="33.0" layoutY="48.0" prefHeight="236.0" prefWidth="284.0" />
+                <ChoiceBox fx:id="customerChoiceBox" layoutX="419.0" layoutY="63.0" prefWidth="150.0" />
+                <ChoiceBox layoutX="419.0" layoutY="209.0" prefWidth="150.0" />
+                <ChoiceBox fx:id="performanceChoiceBox" layoutX="419.0" layoutY="142.0" prefWidth="150.0" />
+                <Label layoutX="468.0" layoutY="46.0" text="Customer" />
+                <Label layoutX="12.0" layoutY="75.0" prefHeight="17.0" prefWidth="0.0" />
+                <Label layoutX="286.0" layoutY="24.0" />
+                <Label layoutX="460.0" layoutY="125.0" text="Performance" />
+                <Label layoutX="483.0" layoutY="192.0" text="Seat" />
+                <Button fx:id="addBooking" layoutX="327.0" layoutY="2.0" mnemonicParsing="false" onAction="#addBooking" prefHeight="25.0" prefWidth="138.0" text="Add Booking" />
+                <Button fx:id="deleteBooking" layoutX="465.0" layoutY="2.0" mnemonicParsing="false" onAction="#deleteBooking" prefHeight="25.0" prefWidth="132.0" text="Remove Booking" />
+                <TextField fx:id="bookingId" layoutX="420.0" layoutY="256.0" promptText="Booking ID" text="Booking ID" />
+                <Label prefHeight="17.0" prefWidth="0.0" />
+                <Label fx:id="bookingCounter" layoutX="111.0" layoutY="24.0" prefHeight="17.0" prefWidth="117.0" text="There is ? bookings!" />
+                <Button fx:id="resetBooking" layoutX="122.0" layoutY="290.0" mnemonicParsing="false" onAction="#resetBooking" prefHeight="25.0" prefWidth="106.0" text="Reset Bookings" />
+              </children>
+            </AnchorPane>
+          </content>
+        </Tab>
+        <Tab text="Seating">
+          <content>
+            <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+              <children>
+                <ChoiceBox fx:id="balconyCB" layoutX="189.0" layoutY="32.0" prefHeight="25.0" prefWidth="110.0" />
+                <ChoiceBox fx:id="stallCB" layoutX="445.0" layoutY="32.0" prefHeight="25.0" prefWidth="110.0" />
+                <ChoiceBox fx:id="circleCB" layoutX="315.0" layoutY="32.0" prefHeight="25.0" prefWidth="110.0" />
+                <Label layoutX="223.0" layoutY="14.0" text="Balcony" />
+                <Label layoutX="355.0" layoutY="14.0" text="Circle" />
+                <Label layoutX="486.0" layoutY="14.0" text="Stalls" />
+                <ChoiceBox fx:id="seatCustomerCB" layoutX="14.0" layoutY="32.0" prefWidth="150.0" />
+                <Label layoutX="57.0" layoutY="14.0" text="Customer" />
+                <Button fx:id="seatButton" layoutX="14.0" layoutY="293.0" mnemonicParsing="false" text="Submit" />
+                <ListView fx:id="seatLV" layoutX="425.0" layoutY="255.0" prefHeight="51.0" prefWidth="156.0" />
+                <ImageView fitHeight="226.0" fitWidth="577.0" layoutX="12.0" layoutY="71.0" pickOnBounds="true" preserveRatio="true">
+                  <image>
+                    <Image url="@Seats.png" />
+                  </image>
+                </ImageView>
+              </children></AnchorPane>
+          </content>
+        </Tab>
+        <Tab text="Performance">
+          <content>
+            <AnchorPane prefHeight="274.0" prefWidth="555.0">
+              <children>
+                <ChoiceBox fx:id="timeChoiceBox" layoutX="42.0" layoutY="246.0" prefWidth="150.0" />
+                <ChoiceBox fx:id="showChoiceBox" layoutX="41.0" layoutY="46.0" prefWidth="150.0" />
+                <Label layoutX="102.0" layoutY="27.0" text="Show" />
+                <Label layoutX="104.0" layoutY="128.0" text="Date" />
+                <Label layoutX="104.0" layoutY="229.0" text="Time" />
+                <ListView fx:id="performanceListView" editable="true" layoutX="230.0" layoutY="27.0" prefHeight="270.0" prefWidth="372.0" />
+                <DatePicker fx:id="performanceDatePicker" layoutX="41.0" layoutY="145.0" prefHeight="26.0" prefWidth="151.0" promptText="Start Date" />
+                <Button fx:id="deletePerformance" layoutX="461.0" layoutY="2.0" mnemonicParsing="false" onAction="#deletePerformance" text="Delete Performance" />
+                <Button fx:id="addPerformance" layoutX="247.0" layoutY="2.0" mnemonicParsing="false" onAction="#addPerformance" text="Add Performance" />
+                <Button fx:id="resetPerformance" layoutX="51.0" layoutY="290.0" mnemonicParsing="false" onAction="#resetPerformance" prefHeight="25.0" prefWidth="131.0" text="Reset Performances" />
+                <Label fx:id="performanceCounter" layoutX="350.0" layoutY="302.0" prefHeight="17.0" prefWidth="133.0" text="There is ? performances!" />
+              </children>
+            </AnchorPane>
+          </content>
+        </Tab>
+      </tabs>
+    </TabPane>
+    <Button fx:id="reset" layoutX="449.0" layoutY="352.0" mnemonicParsing="false" onAction="#reset" text="Reset" />
+    <Button fx:id="load" layoutX="504.0" layoutY="352.0" mnemonicParsing="false" onAction="#load" text="Load" />
+    <Button fx:id="save" layoutX="558.0" layoutY="352.0" mnemonicParsing="false" onAction="#save" text="Save" />
+  </children>
+</AnchorPane>
